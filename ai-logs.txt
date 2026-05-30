@@ -1,0 +1,20 @@
+metasidecar: loaded enterprise status from environment is_enterprise=false
+starting artifact processes for monorepo deployment
+artifact mode enabled static=0 runnable=2
+waiting for runnable artifact ports ports=[8080 26220]
+forwarding local port 0 to external port 80 (mapped as 1104)
+baseline ports snapshot before artifact start ports=[1104 1105]
+starting artifact processes count=2
+starting artifact process port=26220 artifact=artifacts/glam-ai args=[pnpm --filter @workspace/glam-ai run serve]
+starting artifact process artifact=artifacts/api-server args=[node --enable-source-maps artifacts/api-server/dist/index.mjs] port=8080
+artifact process started artifact=artifacts/api-server pid=21
+artifact process started pid=22 artifact=artifacts/glam-ai
+artifact port detected expected=2 port=8080 detected=1
+{"level":30,"time":1780158131753,"pid":21,"hostname":"localhost","port":8080,"msg":"Server listening"}
+> @workspace/glam-ai@0.0.0 serve /home/runner/workspace/artifacts/glam-ai
+> node server/serve.js
+artifact port detected expected=2 port=26220 detected=2
+artifact processes running, waiting for signal or process exit
+all artifact ports detected
+Serving static Expo build on port 26220
+{"level":30,"time":1780158132352,"pid":21,"hostname":"localhost","req":{"id":1,"method":"GET","url":"/api/healthz"},"res":{"statusCode":200},"responseTime":9,"msg":"request completed"}
